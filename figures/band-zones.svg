@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1"
+     width="720" height="200" viewBox="0 0 720 200"
+     role="img" aria-labelledby="band-zones-title band-zones-desc"
+     font-family="'Source Serif 4','Source Serif Pro',Cambria,Georgia,'Times New Roman',serif"
+     font-size="16" text-anchor="middle">
+  <title id="band-zones-title">A band and its zones</title>
+  <desc id="band-zones-desc">One strip along a dimension of W, divided into five zones, mirrored around the centre: danger, buffer, interior, buffer, danger. The band runs from edge to edge, each edge lying between a buffer and a danger zone. Danger continues beyond the picture on both sides.</desc>
+
+  <!-- Layout: mirrored around x 360. Zone boundaries at x 160, 250 and 470, 560.
+       Ids carry the prefix "band-zones-" so that the figure can be inlined into a page.
+       2026-11-19: the danger lines and the two doom zones are gone, on the author's word; danger is now open-ended. -->
+
+  <defs>
+    <!-- Open ends: danger, the hairlines and the axis fade out over the outer 36 px on each side.
+         One step of 0.01 is 7.2 px; the opacities follow a smooth S-curve, mirrored on the right. -->
+    <linearGradient id="band-zones-danger" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="720" y2="0">
+      <stop offset="0"    stop-color="#f4d0d0" stop-opacity="0"/>
+      <stop offset="0.01" stop-color="#f4d0d0" stop-opacity="0.1"/>
+      <stop offset="0.02" stop-color="#f4d0d0" stop-opacity="0.35"/>
+      <stop offset="0.03" stop-color="#f4d0d0" stop-opacity="0.65"/>
+      <stop offset="0.04" stop-color="#f4d0d0" stop-opacity="0.9"/>
+      <stop offset="0.05" stop-color="#f4d0d0"/>
+      <stop offset="0.95" stop-color="#f4d0d0"/>
+      <stop offset="0.96" stop-color="#f4d0d0" stop-opacity="0.9"/>
+      <stop offset="0.97" stop-color="#f4d0d0" stop-opacity="0.65"/>
+      <stop offset="0.98" stop-color="#f4d0d0" stop-opacity="0.35"/>
+      <stop offset="0.99" stop-color="#f4d0d0" stop-opacity="0.1"/>
+      <stop offset="1"    stop-color="#f4d0d0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="band-zones-hair" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="720" y2="0">
+      <stop offset="0"    stop-color="#d9d6cf" stop-opacity="0"/>
+      <stop offset="0.01" stop-color="#d9d6cf" stop-opacity="0.1"/>
+      <stop offset="0.02" stop-color="#d9d6cf" stop-opacity="0.35"/>
+      <stop offset="0.03" stop-color="#d9d6cf" stop-opacity="0.65"/>
+      <stop offset="0.04" stop-color="#d9d6cf" stop-opacity="0.9"/>
+      <stop offset="0.05" stop-color="#d9d6cf"/>
+      <stop offset="0.95" stop-color="#d9d6cf"/>
+      <stop offset="0.96" stop-color="#d9d6cf" stop-opacity="0.9"/>
+      <stop offset="0.97" stop-color="#d9d6cf" stop-opacity="0.65"/>
+      <stop offset="0.98" stop-color="#d9d6cf" stop-opacity="0.35"/>
+      <stop offset="0.99" stop-color="#d9d6cf" stop-opacity="0.1"/>
+      <stop offset="1"    stop-color="#d9d6cf" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="band-zones-axis" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="720" y2="0">
+      <stop offset="0"    stop-color="#6b6a66" stop-opacity="0"/>
+      <stop offset="0.01" stop-color="#6b6a66" stop-opacity="0.1"/>
+      <stop offset="0.02" stop-color="#6b6a66" stop-opacity="0.35"/>
+      <stop offset="0.03" stop-color="#6b6a66" stop-opacity="0.65"/>
+      <stop offset="0.04" stop-color="#6b6a66" stop-opacity="0.9"/>
+      <stop offset="0.05" stop-color="#6b6a66"/>
+      <stop offset="0.95" stop-color="#6b6a66"/>
+      <stop offset="0.96" stop-color="#6b6a66" stop-opacity="0.9"/>
+      <stop offset="0.97" stop-color="#6b6a66" stop-opacity="0.65"/>
+      <stop offset="0.98" stop-color="#6b6a66" stop-opacity="0.35"/>
+      <stop offset="0.99" stop-color="#6b6a66" stop-opacity="0.1"/>
+      <stop offset="1"    stop-color="#6b6a66" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Zones: one strip, y 62 to 118. The rects are nested: each covers the middle of the one before it.
+       Lightness falls step by step from interior to danger, so the order survives greyscale print. -->
+  <rect x="0"   y="62" width="720" height="56" fill="url(#band-zones-danger)"/> <!-- danger -->
+  <rect x="160" y="62" width="400" height="56" fill="#f6e4c4"/>                 <!-- buffer -->
+  <rect x="250" y="62" width="220" height="56" fill="#edf6ee"/>                 <!-- interior -->
+
+  <!-- Hairlines along the strip, top and bottom -->
+  <path d="M0 62.5H720M0 117.5H720" fill="none" stroke="url(#band-zones-hair)"/>
+
+  <!-- Axis -->
+  <path d="M0 138.5H720" fill="none" stroke="url(#band-zones-axis)"/>
+
+  <!-- Edges, y 56 to 144: they cross the strip and the axis -->
+  <path d="M160 56V144M560 56V144" fill="none" stroke="#1b1b1a" stroke-width="1.5"/>
+
+  <!-- The band: a bracket from edge to edge -->
+  <path d="M160 45.5V38.5H560V45.5" fill="none" stroke="#2b4a6f"/>
+  <text x="360" y="27" fill="#2b4a6f">the band</text>
+
+  <!-- Zone labels, left to right -->
+  <text x="98"  y="95.5" fill="#8a2a2a">danger</text>
+  <text x="205" y="95.5" fill="#7a5612">buffer</text>
+  <text x="360" y="95.5" fill="#1f6b3a">interior</text>
+  <text x="515" y="95.5" fill="#7a5612">buffer</text>
+  <text x="622" y="95.5" fill="#8a2a2a">danger</text>
+
+  <!-- Line labels, each under its line -->
+  <g font-size="14" font-style="italic" fill="#6b6a66">
+    <text x="160" y="162">edge</text>
+    <text x="560" y="162">edge</text>
+  </g>
+
+  <!-- Axis label -->
+  <text x="360" y="186" font-size="14" fill="#6b6a66">a dimension of W</text>
+</svg>

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1"
+     width="632" height="258" viewBox="24 0 632 258" data-figure-width="100"
+     role="img" aria-labelledby="band-rights-title band-rights-desc"
+     font-family="'Source Serif 4','Source Serif Pro',Cambria,Georgia,'Times New Roman',serif"
+     font-size="14">
+  <title id="band-rights-title">The global bands between two people</title>
+  <desc id="band-rights-desc">An axis from quiet to loud runs along the top. The first row, you feel bothered, shows the band: interior, buffer, edge, danger. You ask them to stop: in the interior they may carry on, from the buffer on they have to stop. You can call for help from the buffer on, if they do not stop. You can press charges past the edge, even if they stop. You can consent: the last row shows the band with its edge further out and no buffer, and an arrow under it marked consent.</desc>
+
+  <!-- Layout: the band is the same as in band-vote.svg. Interior x 200 to 330, buffer 330 to 440, edge at 440, danger from 440 on.
+       Rows are 40 apart: 60, 100, 140, 180, 220. Ids carry the prefix "band-rights-" so that the figure can be inlined into a page.
+       2026-11-23: wording and layout as the author approved them in the session. -->
+
+  <defs>
+    <linearGradient id="band-rights-danger" gradientUnits="userSpaceOnUse" x1="600" y1="0" x2="640" y2="0">
+      <stop offset="0"   stop-color="#f4d0d0"/>
+      <stop offset="0.2" stop-color="#f4d0d0" stop-opacity="0.9"/>
+      <stop offset="0.4" stop-color="#f4d0d0" stop-opacity="0.65"/>
+      <stop offset="0.6" stop-color="#f4d0d0" stop-opacity="0.35"/>
+      <stop offset="0.8" stop-color="#f4d0d0" stop-opacity="0.1"/>
+      <stop offset="1"   stop-color="#f4d0d0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="band-rights-hair" gradientUnits="userSpaceOnUse" x1="600" y1="0" x2="640" y2="0">
+      <stop offset="0"   stop-color="#d9d6cf"/>
+      <stop offset="0.2" stop-color="#d9d6cf" stop-opacity="0.9"/>
+      <stop offset="0.4" stop-color="#d9d6cf" stop-opacity="0.65"/>
+      <stop offset="0.6" stop-color="#d9d6cf" stop-opacity="0.35"/>
+      <stop offset="0.8" stop-color="#d9d6cf" stop-opacity="0.1"/>
+      <stop offset="1"   stop-color="#d9d6cf" stop-opacity="0"/>
+    </linearGradient>
+    <marker id="band-rights-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#2b4a6f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="band-rights-arrow-grey" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#6b6a66" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Axis, on top -->
+  <path d="M238 20H600" fill="none" stroke="#6b6a66" marker-end="url(#band-rights-arrow-grey)"/>
+  <g font-size="12" font-style="italic" fill="#6b6a66" dominant-baseline="central">
+    <text x="200" y="20">quiet</text>
+    <text x="640" y="20" text-anchor="end">loud</text>
+    <text x="440" y="35" text-anchor="middle">edge</text>
+  </g>
+
+  <!-- The band -->
+  <rect x="200" y="49" width="130" height="22" fill="#edf6ee"/>
+  <rect x="330" y="49" width="110" height="22" fill="#f6e4c4"/>
+  <rect x="440" y="49" width="200" height="22" fill="url(#band-rights-danger)"/>
+  <path d="M200.5 49.5V70.5" fill="none" stroke="#d9d6cf"/>
+  <path d="M200 49.5H640M200 70.5H640" fill="none" stroke="url(#band-rights-hair)"/>
+  <path d="M440 44V76" fill="none" stroke="#1b1b1a" stroke-width="1.5"/>
+  <g font-size="12" text-anchor="middle" dominant-baseline="central">
+    <text x="265" y="60" fill="#1f6b3a">interior</text>
+    <text x="385" y="60" fill="#7a5612">buffer</text>
+    <text x="520" y="60" fill="#8a2a2a">danger</text>
+  </g>
+
+  <!-- What the one bothered can do: dashed where it is not owed or is conditional, solid where it is a right -->
+  <g fill="none" stroke="#2b4a6f" stroke-width="1.2">
+    <path d="M200 95V100H330" stroke-dasharray="4 3"/>
+    <path d="M330 95V100"/>
+    <path d="M330 100H634" marker-end="url(#band-rights-arrow-blue)"/>
+    <path d="M330 135V140H440" stroke-dasharray="4 3"/>
+    <path d="M440 135V140"/>
+    <path d="M440 140H634" marker-end="url(#band-rights-arrow-blue)"/>
+    <path d="M440 175V180"/>
+    <path d="M440 180H634" marker-end="url(#band-rights-arrow-blue)"/>
+  </g>
+  <g font-size="12" font-style="italic" fill="#6b6a66" dominant-baseline="central">
+    <text x="204" y="114">they may carry on</text>
+    <text x="334" y="114">they have to stop</text>
+    <text x="332" y="154">if they do not stop</text>
+    <text x="444" y="194">even if they stop</text>
+  </g>
+
+  <!-- The band after consent: the edge lies further out and there is no buffer -->
+  <rect x="200" y="209" width="360" height="22" fill="#edf6ee"/>
+  <rect x="560" y="209" width="80" height="22" fill="url(#band-rights-danger)"/>
+  <path d="M200.5 209.5V230.5" fill="none" stroke="#d9d6cf"/>
+  <path d="M200 209.5H640M200 230.5H640" fill="none" stroke="url(#band-rights-hair)"/>
+  <path d="M560 204V236" fill="none" stroke="#1b1b1a" stroke-width="1.5"/>
+  <path d="M440 236V250" fill="none" stroke="#6b6a66" stroke-dasharray="3 3"/>
+  <path d="M444 244H554" fill="none" stroke="#6b6a66" marker-end="url(#band-rights-arrow-grey)"/>
+  <text x="432" y="244" text-anchor="end" font-size="12" font-style="italic" fill="#6b6a66" dominant-baseline="central">consent</text>
+
+  <!-- Row labels -->
+  <g fill="#1b1b1a" dominant-baseline="central">
+    <text x="40" y="60">You feel bothered</text>
+    <text x="40" y="100">You ask them to stop</text>
+    <text x="40" y="140">You can call for help</text>
+    <text x="40" y="180">You can press charges</text>
+    <text x="40" y="220">You can consent</text>
+  </g>
+</svg>
